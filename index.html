@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday, Depong</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:wght@700&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="character.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <!-- Layar Pembuka -->
+  <section id="intro" class="intro-screen" aria-label="Layar pembuka ulang tahun">
+    <div class="intro-content">
+      <p id="intro-title" class="intro-title" aria-label="HAPPY BIRTHDAY, DEPONG"></p>
+      <button id="btn-mulai" type="button" class="btn btn-primary btn-split">
+        <span>Mulai</span>
+        <span class="btn-arrow" aria-hidden="true">&#8594;</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Navigasi Atas -->
+  <header class="site-nav-wrap">
+    <div class="container site-nav">
+      <a href="#hero" class="brand-lockup" aria-label="Kembali ke atas">
+        <span class="brand-badge" aria-hidden="true">&#10022;</span>
+        <strong class="brand-name">DEPONG</strong>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigasi bagian halaman">
+        <a href="#hero" class="nav-link is-active">Home</a>
+        <a href="#awal" class="nav-link">Awal Mula</a>
+        <a href="#dulu" class="nav-link">Dulu</a>
+        <a href="#galeri" class="nav-link">Kenangan</a>
+        <a href="#game" class="nav-link">Mini-Game</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#game" class="btn btn-primary nav-cta">Main Game</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section id="hero" class="section section-hero">
+      <div class="hero-halo" aria-hidden="true"></div>
+      <svg class="hero-globe" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+        <circle cx="200" cy="200" r="185" stroke="currentColor" stroke-width="1.2" opacity="0.22" />
+        <ellipse cx="200" cy="200" rx="115" ry="185" stroke="currentColor" stroke-width="1" opacity="0.16" />
+        <ellipse cx="200" cy="200" rx="55" ry="185" stroke="currentColor" stroke-width="1" opacity="0.14" />
+        <path d="M22 150C90 168 310 168 378 150" stroke="currentColor" stroke-width="1" opacity="0.16" />
+        <path d="M16 215C90 232 310 232 384 215" stroke="currentColor" stroke-width="1" opacity="0.16" />
+        <path d="M48 92C115 108 285 108 352 92" stroke="currentColor" stroke-width="1" opacity="0.14" />
+        <path d="M48 308C115 292 285 292 352 308" stroke="currentColor" stroke-width="1" opacity="0.14" />
+        <path d="M135 88C152 72 188 76 205 94C224 112 204 148 175 154C144 160 118 118 135 88Z" fill="currentColor"
+          opacity="0.08" />
+        <path d="M225 145C260 135 298 158 292 195C286 226 248 242 222 220C202 202 204 152 225 145Z" fill="currentColor"
+          opacity="0.08" />
+      </svg>
+
+      <div class="container hero-stage">
+        <div class="hero-header reveal">
+          <h1 class="hero-headline">
+            HAPPY BIRTHDAY,<br>
+            DEPONG
+          </h1>
+          <p class="hero-subtitle">Satu halaman kecil untuk hari yang paling kamu sukai.</p>
+          <a href="#awal" class="btn btn-primary">Lihat Cerita Kita</a>
+        </div>
+
+        <div class="hero-grid">
+          <!-- Kolom Kiri: Kartu Preview + Caption 29 Januari -->
+          <div class="hero-left reveal">
+            <a href="#awal" class="card hero-feature-card" aria-label="Lihat cerita 29 Januari">
+              <span class="photo-slot hero-feature-thumb">
+                <img src="images/selfie-pertama.jpg" alt="Selfie pertama bersama Depong" class="story-photo">
+                <span class="photo-placeholder" aria-hidden="true">
+                  <span>Foto segera hadir</span>
+                </span>
+              </span>
+              <span class="card-footer-bar">
+                <span class="card-footer-info">
+                  <span class="card-footer-sub">Mulai Ngobrol:</span>
+                  <strong class="card-footer-val">29 Jan</strong>
+                </span>
+                <span class="circle-arrow-btn" aria-hidden="true">&#8594;</span>
+              </span>
+            </a>
+
+            <div class="hero-left-meta">
+              <p class="hero-meta-title">&#10022; 29 Januari</p>
+              <p class="hero-meta-desc">hari kita mulai ngobrol</p>
+            </div>
+          </div>
+
+          <!-- Kolom Tengah: Karakter -->
+          <div class="hero-character-wrap reveal">
+            <div id="character-container" class="character-container" role="button" tabindex="0"
+              aria-label="Karakter lucu Depong, klik atau tekan Enter untuk melompat"></div>
+          </div>
+
+          <!-- Kolom Kanan: Statistik Tersusun seperti Referensi -->
+          <div class="hero-right reveal">
+            <div class="card hero-stats-panel">
+              <div class="hero-stat-item">
+                <p class="hero-stat-big">29 JAN</p>
+                <p class="hero-stat-label">hari kita mulai ngobrol</p>
+              </div>
+              <div class="hero-stat-item">
+                <p class="hero-stat-big">10 SENYUM</p>
+                <p class="hero-stat-label">yang harus kamu tangkap di game</p>
+              </div>
+              <div class="hero-stat-item">
+                <p class="hero-stat-big">1 ORANG</p>
+                <p class="hero-stat-label">1 orang yang aku pilih</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <svg class="hero-ground-svg" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 44C220 34 460 48 720 38C980 28 1220 46 1440 34V90H0V44Z" fill="#78C221" />
+        <path
+          d="M0 54L24 48L44 56L68 46L90 57L116 49L142 56L170 46L196 57L226 48L252 56L284 47L312 56L344 48L374 57L408 46L436 56L470 48L504 57L538 47L572 56L606 48L640 56L676 47L710 56L744 48L778 56L812 47L846 56L880 48L914 57L948 47L982 56L1016 48L1050 56L1084 47L1118 56L1152 48L1186 57L1220 47L1254 56L1288 48L1322 56L1356 47L1390 56L1418 49L1440 55V90H0V54Z"
+          fill="#0A1012" />
+        <polygon points="180,50 205,42 232,48 220,56 184,56" fill="#929FA6" />
+        <polygon points="184,50 205,42 214,49 184,56" fill="#BAC5CC" />
+        <polygon points="1210,49 1242,40 1268,47 1254,55 1214,55" fill="#929FA6" />
+        <polygon points="1214,49 1242,40 1250,48 1214,55" fill="#BAC5CC" />
+      </svg>
+    </section>
+
+    <!-- Awal Mula -->
+    <section id="awal" class="section section-dark">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">AWAL MULA</span>
+          <h2 class="section-headline">DARI SITU <span class="headline-muted">SEMUANYA DIMULAI</span></h2>
+        </div>
+
+        <div class="polaroid-wrap reveal">
+          <figure class="polaroid-card">
+            <div class="photo-slot photo-slot-polaroid">
+              <img src="images/selfie-pertama.jpg" alt="Selfie pertama bersama Depong pada 29 Januari"
+                class="story-photo">
+              <div class="photo-placeholder" aria-hidden="true">
+                <span>Foto segera hadir</span>
+              </div>
+            </div>
+            <figcaption class="polaroid-caption">
+              29 Januari. Dia yang bertanya duluan, aku yang menawarkan makan, dan dia minta dimsum. Dari situ semuanya
+              dimulai.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dulu Waktu Kecil -->
+    <section id="dulu" class="section section-brown">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">DULU</span>
+          <h2 class="section-headline">KAMU <span class="headline-muted">YANG DULU</span></h2>
+        </div>
+
+        <div class="two-col-grid reveal">
+          <figure class="card glass-card photo-card">
+            <div class="photo-slot photo-slot-portrait">
+              <img src="images/masa-kecil-1.jpg" alt="Foto masa kecil Depong pertama dengan tatapan serius"
+                class="story-photo photo-sepia">
+              <div class="photo-placeholder photo-sepia" aria-hidden="true">
+                <span>Foto segera hadir</span>
+              </div>
+            </div>
+            <figcaption class="card-caption">
+              Ratu kecil yang sudah punya tatapan serius dari dulu.
+            </figcaption>
+          </figure>
+
+          <figure class="card glass-card photo-card">
+            <div class="photo-slot photo-slot-portrait">
+              <img src="images/masa-kecil-2.jpg" alt="Foto masa kecil Depong kedua yang menggemaskan"
+                class="story-photo photo-sepia">
+              <div class="photo-placeholder photo-sepia" aria-hidden="true">
+                <span>Foto segera hadir</span>
+              </div>
+            </div>
+            <figcaption class="card-caption">
+              Calon orang paling menggemaskan di dunia, dan ternyata benar.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kenangan Kita -->
+    <section id="galeri" class="section section-dark">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">KENANGAN</span>
+          <h2 class="section-headline">KENANGAN <span class="headline-muted">KITA</span></h2>
+        </div>
+
+        <div class="gallery-grid reveal">
+          <button type="button" class="card gallery-card" data-gallery-index="0"
+            aria-label="Buka foto Kenangan 1/13 di lightbox">
+            <span class="card-float-tag tag-left" aria-hidden="true">kenangan #01</span>
+            <span class="photo-slot photo-slot-gallery">
+              <img src="images/galeri-1.jpg" alt="Foto kenangan pertama bersama Depong" class="story-photo"
+                loading="lazy">
+              <span class="photo-placeholder" aria-hidden="true">
+                <span>Foto segera hadir</span>
+              </span>
+            </span>
+            <span class="card-footer-bar">
+              <span class="card-footer-info">
+                <span class="gallery-label">Kenangan 1/13</span>
+                <span class="progress-track" aria-hidden="true">
+                  <span class="progress-fill" style="width: 8%;"></span>
+                </span>
+              </span>
+              <span class="circle-arrow-btn" aria-hidden="true">&#8594;</span>
+            </span>
+          </button>
+
+          <button type="button" class="card gallery-card" data-gallery-index="1"
+            aria-label="Buka foto Kenangan 2/13 di lightbox">
+            <span class="photo-slot photo-slot-gallery">
+              <img src="images/galeri-2.jpg" alt="Foto kenangan kedua bersama Depong" class="story-photo"
+                loading="lazy">
+              <span class="photo-placeholder" aria-hidden="true">
+                <span>Foto segera hadir</span>
+              </span>
+            </span>
+            <span class="card-footer-bar">
+              <span class="card-footer-info">
+                <span class="gallery-label">Kenangan 2/13</span>
+                <span class="progress-track" aria-hidden="true">
+                  <span class="progress-fill" style="width: 15%;"></span>
+                </span>
+              </span>
+              <span class="circle-arrow-btn" aria-hidden="true">&#8594;</span>
+            </span>
+          </button>
+
+          <button type="button" class="card gallery-card" data-gallery-index="2"
+            aria-label="Buka foto Kenangan 3/13 di lightbox">
+            <span class="card-float-tag tag-right" aria-hidden="true">barista #03</span>
+            <span class="photo-slot photo-slot-gallery">
+              <img src="images/galeri-3.jpg" alt="Foto kenangan ketiga bersama Depong" class="story-photo"
+                loading="lazy">
+              <span class="photo-placeholder" aria-hidden="true">
+                <span>Foto segera hadir</span>
+              </span>
+            </span>
+            <span class="card-footer-bar">
+              <span class="card-footer-info">
+                <span class="gallery-label">Kenangan 3/13</span>
+                <span class="progress-track" aria-hidden="true">
+                  <span class="progress-fill" style="width: 23%;"></span>
+                </span>
+              </span>
+              <span class="circle-arrow-btn" aria-hidden="true">&#8594;</span>
+            </span>
+          </button>
+
+          <button type="button" class="card gallery-card" data-gallery-index="3"
+            aria-label="Buka foto Kenangan 4/13 di lightbox">
+            <span class="photo-slot photo-slot-gallery">
+              <img src="images/galeri-4.jpg" alt="Foto kenangan keempat bersama Depong" class="story-photo"
+                loading="lazy">
+              <span class="photo-placeholder" aria-hidden="true">
+                <span>Foto segera hadir</span>
+              </span>
+            </span>
+            <span class="card-footer-bar">
+              <span class="card-footer-info">
+                <span class="gallery-label">Kenangan 4/13</span>
+                <span class="progress-track" aria-hidden="true">
+                  <span class="progress-fill" style="width: 31%;"></span>
+                </span>
+              </span>
+              <span class="circle-arrow-btn" aria-hidden="true">&#8594;</span>
+            </span>
+          </button>
+
+          <button type="button" class="card gallery-card" data-gallery-index="4"
+            aria-label="Buka foto Kenangan 5/13 di lightbox">
+            <span class="photo-slot photo-slot-gallery">
+              <img src="images/galeri-5.jpg" alt="Foto kenangan kelima bersama Depong" class="story-photo"
+                loading="lazy">
+              <span class="photo-placeholder" aria-hidden="true">
+                <span>Foto segera hadir</span>
+              </span>
+            </span>
+            <span class="card-footer-bar">
+              <span class="card-footer-info">
+                <span class="gallery-label">Kenangan 5/13</span>
+                <span class="progress-track" aria-hidden="true">
+                  <span class="progress-fill" style="width: 38%;"></span>
+                </span>
+              </span>
+              <span class="circle-arrow-btn" aria-hidden="true">&#8594;</span>
+            </span>
+          </button>
+
+          <button type="button" class="card gallery-card" data-gallery-index="5"
+            aria-label="Buka foto Kenangan 6/13 di lightbox">
+            <span class="card-float-tag tag-left" aria-hidden="true">kenangan #06</span>
+            <span class="photo-slot photo-slot-gallery">
+              <img src="images/galeri-6.jpg" alt="Foto kenangan keenam bersama Depong" class="story-photo"
+                loading="lazy">
+              <span class="photo-placeholder" aria-hidden="true">
+                <span>Foto segera hadir</span>
+              </span>
+            </span>
+            <span class="card-footer-bar">
+              <span class="card-footer-info">
+                <span class="gallery-label">Kenangan 6/13</span>
+                <span class="progress-track" aria-hidden="true">
+                  <span class="progress-fill" style="width: 46%;"></span>
+                </span>
+              </span>
+              <span class="circle-arrow-btn" aria-hidden="true">&#8594;</span>
+            </span>
+          </button>
+
+          <button type="button" class="card gallery-card" data-gallery-index="6"
+            aria-label="Buka foto Kenangan 7/13 di lightbox">
+            <span class="photo-slot photo-slot-gallery">
+              <img src="images/galeri-7.jpg" alt="Foto kenangan ketujuh bersama Depong" class="story-photo"
+                loading="lazy">
+              <span class="photo-placeholder" aria-hidden="true">
+                <span>Foto segera hadir</span>
+              </span>
+            </span>
+            <span class="card-footer-bar">
+              <span class="card-footer-info">
+                <span class="gallery-label">Kenangan 7/13</span>
+                <span class="progress-track" aria-hidden="true">
+                  <span class="progress-fill" style="width: 54%;"></span>
+                </span>
+              </span>
+              <span class="circle-arrow-btn" aria-hidden="true">&#8594;</span>
+            </span>
+          </button>
+
+          <button type="button" class="card gallery-card" data-gallery-index="7"
+            aria-label="Buka foto Kenangan 8/13 di lightbox">
+            <span class="card-float-tag tag-right" aria-hidden="true">kenangan #08</span>
+            <span class="photo-slot photo-slot-gallery">
+              <img src="images/galeri-8.jpg" alt="Foto kenangan kedelapan bersama Depong" class="story-photo"
+                loading="lazy">
+              <span class="photo-placeholder" aria-hidden="true">
+                <span>Foto segera hadir</span>
+              </span>
+            </span>
+            <span class="card-footer-bar">
+              <span class="card-footer-info">
+                <span class="gallery-label">Kenangan 8/13</span>
+                <span class="progress-track" aria-hidden="true">
+                  <span class="progress-fill" style="width: 62%;"></span>
+                </span>
+              </span>
+              <span class="circle-arrow-btn" aria-hidden="true">&#8594;</span>
+            </span>
+          </button>
+
+          <button type="button" class="card gallery-card" data-gallery-index="8"
+            aria-label="Buka foto Kenangan 9/13 di lightbox">
+            <span class="photo-slot photo-slot-gallery">
+              <img src="images/galeri-9.jpg" alt="Foto kenangan kesembilan bersama Depong" class="story-photo"
+                loading="lazy">
+              <span class="photo-placeholder" aria-hidden="true">
+                <span>Foto segera hadir</span>
+              </span>
+            </span>
+            <span class="card-footer-bar">
+              <span class="card-footer-info">
+                <span class="gallery-label">Kenangan 9/13</span>
+                <span class="progress-track" aria-hidden="true">
+                  <span class="progress-fill" style="width: 69%;"></span>
+                </span>
+              </span>
+              <span class="circle-arrow-btn" aria-hidden="true">&#8594;</span>
+            </span>
+          </button>
+
+          <button type="button" class="card gallery-card" data-gallery-index="9"
+            aria-label="Putar video Kenangan 10/13 di lightbox">
+            <span class="card-float-tag tag-left" aria-hidden="true">video #01</span>
+            <span class="photo-slot photo-slot-gallery">
+              <video src="images/kenangan-video-1.mp4#t=0.1" class="story-photo" muted playsinline
+                preload="metadata"></video>
+              <span class="video-play-badge" aria-hidden="true">&#9654;</span>
+            </span>
+            <span class="card-footer-bar">
+              <span class="card-footer-info">
+                <span class="gallery-label">Kenangan 10/13</span>
+                <span class="progress-track" aria-hidden="true">
+                  <span class="progress-fill" style="width: 77%;"></span>
+                </span>
+              </span>
+              <span class="circle-arrow-btn" aria-hidden="true">&#9654;</span>
+            </span>
+          </button>
+
+          <button type="button" class="card gallery-card" data-gallery-index="10"
+            aria-label="Putar video Kenangan 11/13 di lightbox">
+            <span class="photo-slot photo-slot-gallery">
+              <video src="images/kenangan-video-2.mp4#t=0.1" class="story-photo" muted playsinline
+                preload="metadata"></video>
+              <span class="video-play-badge" aria-hidden="true">&#9654;</span>
+            </span>
+            <span class="card-footer-bar">
+              <span class="card-footer-info">
+                <span class="gallery-label">Kenangan 11/13</span>
+                <span class="progress-track" aria-hidden="true">
+                  <span class="progress-fill" style="width: 85%;"></span>
+                </span>
+              </span>
+              <span class="circle-arrow-btn" aria-hidden="true">&#9654;</span>
+            </span>
+          </button>
+
+          <button type="button" class="card gallery-card" data-gallery-index="11"
+            aria-label="Putar video Kenangan 12/13 di lightbox">
+            <span class="card-float-tag tag-right" aria-hidden="true">video #03</span>
+            <span class="photo-slot photo-slot-gallery">
+              <video src="images/kenangan-video-3.mp4#t=0.1" class="story-photo" muted playsinline
+                preload="metadata"></video>
+              <span class="video-play-badge" aria-hidden="true">&#9654;</span>
+            </span>
+            <span class="card-footer-bar">
+              <span class="card-footer-info">
+                <span class="gallery-label">Kenangan 12/13</span>
+                <span class="progress-track" aria-hidden="true">
+                  <span class="progress-fill" style="width: 92%;"></span>
+                </span>
+              </span>
+              <span class="circle-arrow-btn" aria-hidden="true">&#9654;</span>
+            </span>
+          </button>
+
+          <button type="button" class="card gallery-card" data-gallery-index="12"
+            aria-label="Putar video Kenangan 13/13 di lightbox">
+            <span class="photo-slot photo-slot-gallery">
+              <video src="images/kenangan-video-4.mp4#t=0.1" class="story-photo" muted playsinline
+                preload="metadata"></video>
+              <span class="video-play-badge" aria-hidden="true">&#9654;</span>
+            </span>
+            <span class="card-footer-bar">
+              <span class="card-footer-info">
+                <span class="gallery-label">Kenangan 13/13</span>
+                <span class="progress-track" aria-hidden="true">
+                  <span class="progress-fill" style="width: 100%;"></span>
+                </span>
+              </span>
+              <span class="circle-arrow-btn" aria-hidden="true">&#9654;</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kenapa Aku Pilih Kamu -->
+    <section id="alasan" class="section section-brown">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">TENTANG KAMU</span>
+          <h2 class="section-headline">KAMU <span class="headline-muted">ALASANKU</span></h2>
+        </div>
+
+        <div class="card glass-card reason-essay-card">
+          <p class="essay-paragraph reveal">Dari awal, yang bikin aku merasa diperhatiin itu kamu.</p>
+          <p class="essay-paragraph reveal">Aku juga selalu suka lihat kamu saat bekerja sebagai barista.</p>
+          <p class="essay-paragraph reveal">Senyum dan tawamu adalah hal yang paling kuingat.</p>
+          <p class="essay-paragraph reveal">Dari ribuan orang pun, aku tetap memilih kamu, karena yang aku mau cuma
+            kamu.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mini-Game: Tangkap Senyum -->
+    <section id="game" class="section section-dark">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">MINI-GAME</span>
+          <h2 class="section-headline">TANGKAP <span class="headline-muted">SENYUM</span></h2>
+          <p class="game-instruction">Tangkap senyum yang jatuh untuk membuka alasan-alasan kenapa aku sayang kamu.</p>
+          <div class="game-actions">
+            <button id="btn-main" type="button" class="btn btn-primary btn-split">
+              <span>Main</span>
+              <span class="btn-arrow" aria-hidden="true">&#8594;</span>
+            </button>
+            <a id="btn-lanjut" href="#terbaru" class="btn btn-secondary" hidden>Lanjut</a>
+          </div>
+        </div>
+
+        <!-- Kartu Alasan di atas area permainan -->
+        <div id="game-reason-slot" class="game-reason-slot" aria-live="polite">
+          <div id="game-reason-card" class="card glass-card game-reason-card" hidden>
+            <p id="game-reason-text" class="game-reason-text"></p>
+          </div>
+        </div>
+
+        <div id="game-area" class="game-area reveal" tabindex="0"
+          aria-label="Area permainan Tangkap Senyum. Gunakan panah kiri dan kanan, mouse, atau sentuhan untuk menggerakkan keranjang.">
+          <div id="game-score" class="game-score">Senyum: 0/10</div>
+          <div id="game-items" class="game-items" aria-hidden="true"></div>
+          <div id="game-basket" class="game-basket" aria-hidden="true">
+            <svg viewBox="0 0 80 44" width="80" height="44" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 16H68L61 40H19L12 16Z" fill="#D2F31B" stroke="#FFFFFF" stroke-width="2"
+                stroke-linejoin="round" />
+              <rect x="6" y="10" width="68" height="7" rx="3.5" fill="#D2F31B" stroke="#FFFFFF" stroke-width="2" />
+              <path d="M24 10C26 3 32 2 40 2C48 2 54 3 56 10" stroke="#FFFFFF" stroke-width="2.5"
+                stroke-linecap="round" />
+              <line x1="28" y1="21" x2="29" y2="35" stroke="#0A1012" stroke-width="2" stroke-linecap="round" />
+              <line x1="40" y1="21" x2="40" y2="35" stroke="#0A1012" stroke-width="2" stroke-linecap="round" />
+              <line x1="52" y1="21" x2="51" y2="35" stroke="#0A1012" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kamu Hari Ini -->
+    <section id="terbaru" class="section section-brown">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">SEKARANG</span>
+          <h2 class="section-headline">KAMU <span class="headline-muted">HARI INI</span></h2>
+        </div>
+
+        <div class="two-col-grid reveal">
+          <figure class="card glass-card photo-card">
+            <div class="photo-slot photo-slot-portrait">
+              <img src="images/selfie-terbaru-1.jpg" alt="Foto terbaru Depong pertama" class="story-photo">
+              <div class="photo-placeholder" aria-hidden="true">
+                <span>Foto segera hadir</span>
+              </div>
+            </div>
+          </figure>
+
+          <figure class="card glass-card photo-card">
+            <div class="photo-slot photo-slot-portrait">
+              <img src="images/selfie-terbaru-2.jpg" alt="Foto terbaru Depong kedua" class="story-photo">
+              <div class="photo-placeholder" aria-hidden="true">
+                <span>Foto segera hadir</span>
+              </div>
+            </div>
+          </figure>
+        </div>
+
+        <p class="section-caption reveal">Kamu yang sekarang, dan aku masih mau lihat kamu yang besok-besok juga.</p>
+      </div>
+    </section>
+
+    <!-- Pesan Penutup -->
+    <section id="penutup" class="section section-dark">
+      <div class="container closing-container reveal">
+        <div class="card glass-card closing-card">
+          <p id="penutup-teks" class="closing-message" aria-live="polite"></p>
+          <button id="btn-kejutan" type="button" class="btn btn-outline">Klik di sini</button>
+
+          <div id="kejutan-reveal" class="surprise-reveal" hidden>
+            <div class="surprise-video-wrap">
+              <video
+                id="kejutan-video"
+                src="images/kenangan-video-3.mp4"
+                class="surprise-video"
+                controls
+                playsinline
+                preload="metadata"
+              ></video>
+            </div>
+            <p class="surprise-text">Aku masih mau lihat kamu di tahun-tahun berikutnya. Kita jalan bareng, ya.</p>
+          </div>
+        </div>
+
+        <button id="btn-top" type="button" class="btn btn-glass btn-top">Kembali ke atas &#8593;</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-text">Dibuat dengan sayang, untuk Depong. 29 Januari.</p>
+    </div>
+  </footer>
+
+  <!-- Lightbox Galeri -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau foto kenangan" hidden>
+    <button id="lightbox-close" type="button" class="lightbox-close" aria-label="Tutup lightbox">&times;</button>
+    <button id="lightbox-prev" type="button" class="lightbox-nav lightbox-prev"
+      aria-label="Foto sebelumnya">&#8249;</button>
+
+    <div class="lightbox-stage">
+      <img id="lightbox-img" src="" alt="" class="lightbox-img" hidden>
+      <video id="lightbox-video" class="lightbox-video" controls playsinline hidden></video>
+      <div id="lightbox-placeholder" class="lightbox-placeholder" hidden>
+        <span>Foto segera hadir</span>
+      </div>
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+
+    <button id="lightbox-next" type="button" class="lightbox-nav lightbox-next"
+      aria-label="Foto berikutnya">&#8250;</button>
+  </div>
+</body>
+
+</html>
