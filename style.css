@@ -203,8 +203,25 @@ button {
   color: var(--aksen);
 }
 
+.nav-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-music {
+  padding: 8px 12px;
+  font-size: 13px;
+  gap: 6px;
+}
+
+.btn-music.is-playing {
+  border-color: var(--aksen);
+  color: var(--aksen);
+}
+
 .nav-cta {
-  padding: 8px 18px;
+  padding: 8px 14px;
   font-size: 13px;
 }
 

@@ -139,6 +139,80 @@ function setupImagePlaceholders() {
   });
 }
 
+const musicController = {
+  audio: null,
+  btn: null,
+  label: null,
+  userMuted: false,
+  pausedByVideo: false,
+
+  init() {
+    this.audio = document.getElementById("bg-music");
+    this.btn = document.getElementById("btn-music");
+    this.label = this.btn?.querySelector(".music-label") || null;
+
+    if (!this.audio) {
+      return;
+    }
+
+    this.audio.volume = 0.65;
+    this.audio.addEventListener("play", () => this.updateUI(true));
+    this.audio.addEventListener("pause", () => this.updateUI(false));
+
+    if (this.btn) {
+      this.btn.addEventListener("click", () => {
+        if (this.audio.paused) {
+          this.userMuted = false;
+          this.pausedByVideo = false;
+          this.play();
+        } else {
+          this.userMuted = true;
+          this.pausedByVideo = false;
+          this.audio.pause();
+        }
+      });
+    }
+  },
+
+  updateUI(playing) {
+    if (!this.btn) {
+      return;
+    }
+    this.btn.classList.toggle("is-playing", playing);
+    this.btn.setAttribute("aria-pressed", playing ? "true" : "false");
+    this.btn.setAttribute(
+      "aria-label",
+      playing ? "Jeda lagu latar" : "Putar lagu latar"
+    );
+    if (this.label) {
+      this.label.textContent = playing ? "Jeda" : "Lagu";
+    }
+  },
+
+  play() {
+    if (!this.audio || this.userMuted) {
+      return;
+    }
+    this.audio.play().catch(() => {});
+  },
+
+  pauseForVideo() {
+    if (!this.audio || this.audio.paused) {
+      return;
+    }
+    this.pausedByVideo = true;
+    this.audio.pause();
+  },
+
+  resumeAfterVideo() {
+    if (!this.audio || !this.pausedByVideo || this.userMuted) {
+      return;
+    }
+    this.pausedByVideo = false;
+    this.play();
+  },
+};
+
 function setupIntro() {
   const intro = document.getElementById("intro");
   const titleEl = document.getElementById("intro-title");
@@ -170,6 +244,7 @@ function setupIntro() {
       typingTimer = null;
     }
     titleEl.textContent = INTRO_TITLE;
+    musicController.play();
     intro.classList.add("is-fading");
 
     const finishIntro = () => {
@@ -283,12 +358,14 @@ function setupLightbox() {
     resetLightboxVideo();
 
     if (item.type === "video" && lightboxVideo) {
+      musicController.pauseForVideo();
       lightboxVideo.src = item.src;
       lightboxVideo.hidden = false;
       lightboxVideo.play().catch(() => {});
       return;
     }
 
+    musicController.resumeAfterVideo();
     lightboxPlaceholder.hidden = false;
     if (isCardMissing) {
       lightboxImg.removeAttribute("src");
@@ -331,6 +408,7 @@ function setupLightbox() {
       return;
     }
     resetLightboxVideo();
+    musicController.resumeAfterVideo();
     lightbox.hidden = true;
     document.body.classList.remove("no-scroll");
     if (lastTrigger && typeof lastTrigger.focus === "function") {
@@ -674,6 +752,11 @@ function setupClosing() {
   if (surpriseBtn && surpriseReveal) {
     const surpriseVideo = document.getElementById("kejutan-video");
     surpriseBtn.setAttribute("aria-expanded", "false");
+    if (surpriseVideo) {
+      surpriseVideo.addEventListener("play", () => musicController.pauseForVideo());
+      surpriseVideo.addEventListener("pause", () => musicController.resumeAfterVideo());
+      surpriseVideo.addEventListener("ended", () => musicController.resumeAfterVideo());
+    }
     surpriseBtn.addEventListener("click", () => {
       surpriseReveal.hidden = false;
       surpriseBtn.setAttribute("aria-expanded", "true");
@@ -734,6 +817,7 @@ function setupNavbar() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  musicController.init();
   setupImagePlaceholders();
   setupIntro();
   setupNavbar();
