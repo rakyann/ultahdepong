@@ -566,29 +566,69 @@ button {
   color: rgba(255, 255, 255, 0.84);
 }
 
-/* Karakter Hero */
+/* Karakter Hero (Standee 360 Derajat) */
 .character-container {
+  position: relative;
   width: 280px;
   height: 360px;
   display: flex;
   align-items: center;
   justify-content: center;
-  cursor: pointer;
+  perspective: 900px;
+  touch-action: pan-y;
+  cursor: grab;
   user-select: none;
   border-radius: 16px;
 }
 
-.character-container canvas,
-.character-cutout {
-  display: block;
+.character-container:active {
+  cursor: grabbing;
 }
 
-.character-cutout {
+.character-spinner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.character-slice {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: contain;
-  filter: drop-shadow(0 24px 28px rgba(0, 0, 0, 0.45));
-  will-change: transform;
+  pointer-events: none;
+  user-select: none;
+}
+
+.character-front {
+  transform: translateZ(3px);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.character-edge {
+  filter: brightness(0.45);
+}
+
+.character-back {
+  transform: translateZ(-3px) rotateY(180deg);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.character-ground-shadow {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  margin-left: -64px;
+  width: 128px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(0, 0, 0, 0.5) 0%, transparent 72%);
+  pointer-events: none;
 }
 
 .character-fallback {
@@ -1179,7 +1219,7 @@ button {
   }
 
   .gallery-card {
-    width: calc((100% - 24px) / 2);
+    width: calc((100% - 48px) / 3);
   }
 
   .reason-essay-card,
@@ -1196,10 +1236,6 @@ button {
   .character-container {
     width: 360px;
     height: 430px;
-  }
-
-  .gallery-card {
-    width: calc((100% - 48px) / 3);
   }
 }
 
