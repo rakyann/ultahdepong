@@ -1179,7 +1179,7 @@ button {
   }
 
   .gallery-card {
-    width: calc((100% - 48px) / 3);
+    width: calc((100% - 24px) / 2);
   }
 
   .reason-essay-card,
@@ -1196,6 +1196,10 @@ button {
   .character-container {
     width: 360px;
     height: 430px;
+  }
+
+  .gallery-card {
+    width: calc((100% - 48px) / 3);
   }
 }
 

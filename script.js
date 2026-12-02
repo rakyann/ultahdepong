@@ -250,6 +250,7 @@ function setupIntro() {
     const finishIntro = () => {
       intro.hidden = true;
       document.body.classList.remove("no-scroll");
+      window.dispatchEvent(new Event("scroll"));
     };
 
     if (isReducedMotion()) {
@@ -261,7 +262,7 @@ function setupIntro() {
 }
 
 function setupRevealObserver() {
-  const items = document.querySelectorAll(".reveal");
+  const items = Array.from(document.querySelectorAll(".reveal"));
   if (!items.length) {
     return;
   }
@@ -288,10 +289,29 @@ function setupRevealObserver() {
         }
       });
     },
-    { threshold: 0.15 }
+    { threshold: 0.01 }
   );
 
   items.forEach((el) => observer.observe(el));
+
+  // Fallback untuk HP/tablet: pastikan elemen yang sudah masuk/dilewati viewport selalu tampil
+  const revealInView = () => {
+    const viewH = window.innerHeight || document.documentElement.clientHeight;
+    items.forEach((el) => {
+      if (el.classList.contains("is-visible")) {
+        return;
+      }
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= viewH * 0.98) {
+        el.classList.add("is-visible");
+        observer.unobserve(el);
+      }
+    });
+  };
+
+  window.addEventListener("scroll", revealInView, { passive: true });
+  window.addEventListener("resize", revealInView, { passive: true });
+  revealInView();
 }
 
 function setupCharacter() {
@@ -805,7 +825,7 @@ function setupNavbar() {
         activeLink.classList.add("is-active");
       });
     },
-    { threshold: 0.4 }
+    { rootMargin: "-35% 0px -55% 0px", threshold: 0 }
   );
 
   linkById.forEach((_link, id) => {
